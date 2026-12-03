@@ -25,3 +25,12 @@
 - Respecter le droit d'auteur : pas de sprites, musiques ou polices sans licence libre ; créditer les ressources CC-BY.
 - Chaque itération écrit ses traces dans `.claude/team/iterations/<date>-<sujet>/` : plan, captures, verdicts, rapport.
 - Une boucle s'arrête dès que les juges valident, ou au bout de 3 tours. On montre alors à Haritiana ce qui reste.
+
+## Mode économique (par défaut)
+La limite d'utilisation hebdomadaire de Claude est la contrainte principale.
+- Une itération = un seul sujet précis. Les gros chantiers sont découpés en petites itérations étalées sur la semaine.
+- Le producteur code et teste lui-même les petits changements. On ne lance un agent que pour un regard extérieur (un juge) ou un travail vraiment séparé.
+- Un seul juge par tour, choisi selon le sujet : judge-recruteur pour le contenu, art-director-judge pour le visuel, ux-ui-reviewer pour l'ergonomie. Les trois seulement pour une refonte.
+- Tests : toujours `.claude/team/tests/run.sh` (≈ 5 min, `rapide` ≈ 1 min) au lieu d'écrire de nouveaux scripts. Lire les journaux `.log`, et seulement les captures utiles, en petit.
+- Ne jamais relire tout `index.html` : chercher la zone concernée avec Grep et lire seulement ces lignes.
+- 2 tours maximum en mode économique.
