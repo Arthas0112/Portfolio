@@ -154,6 +154,20 @@ a{color:var(--mint)}
 @keyframes wipeY{from{clip-path:inset(0 0 100% 0)}to{clip-path:inset(0 0 0 0)}}
 @media (hover:hover) and (pointer:fine){.classic .tile{transition:transform 160ms cubic-bezier(0.23,1,0.32,1),box-shadow 160ms cubic-bezier(0.23,1,0.32,1),border-color 160ms ease}.classic .tile:hover{transform:translate(-3px,-3px);box-shadow:5px 5px 0 #0B0914,5px 5px 0 1px var(--line);border-color:rgba(255,196,107,.45)}}
 .cnav a.on{border-color:var(--gold);color:var(--gold)}
+body.portrait .stage{aspect-ratio:4/5;max-width:100%}
+body.portrait .rot{display:none}
+#pbody:not(.pexp) .pcl{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+#pbody:not(.pexp) .phid{display:none}
+#pbody .rdm,#pbody .cpl{appearance:none;background:none;border:0;padding:10px 0;min-height:44px;font:inherit;font-weight:700;font-size:14px;color:var(--gold);cursor:pointer}
+#pbody .cpl{color:var(--muted);display:block}
+#pbody .rdm:focus-visible,#pbody .cpl:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+
+.classic .tile.cl>p:not(.tg):not(.links){display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.classic .tile.cl>ul{display:none}
+.classic .tile .rdm{appearance:none;background:none;border:0;padding:10px 0;min-height:44px;font:inherit;font-weight:700;font-size:14px;color:var(--gold);cursor:pointer;display:inline-flex;align-items:center;gap:6px}
+.classic .tile .rdm:hover{text-decoration:underline}
+.classic .tile .rdm:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+
 .classic .tile.rv{opacity:0}
 .classic .tile.rv.in{opacity:1;animation:wipeY .36s steps(6,end) var(--d,0ms) both}
 .btn{transition:transform 160ms cubic-bezier(0.23,1,0.32,1),border-color 160ms ease,background-color 160ms ease}.btn:active{transform:scale(.97)}
@@ -336,8 +350,6 @@ body.force-land .lb{inset:auto;top:0;left:100vw;width:100vh;width:100dvh;height:
 <div class="grid" id="cQuetes"></div>
 <h3 id="s-parcours" data-t="cL4"></h3>
 <div class="grid" id="cParcours"></div>
-<h3 data-t="cBonus"></h3>
-<div class="grid" id="cBonus"></div>
 <h3 data-t="seekT"></h3>
 <div id="cSeek"></div>
 <h3 id="s-contact" data-t="cL5"></h3>
@@ -363,15 +375,15 @@ const IMG={hero:'sprites/hero.webp',run:'sprites/hero-run.webp',idle:'sprites/he
 const EMAIL='rhartiana.fanomezana@gmail.com',FORMSPREE='mljgwyyp',GH='https://github.com/Arthas0112',LI='https://www.linkedin.com/in/haritiana-fanomezana-ranaivojaona-4a31b4239';
 const CVFR='cv/Haritiana_Ranaivojaona_CV.pdf',CVEN='cv/Haritiana_Ranaivojaona_Resume.pdf';
 const T={
-fr:{brand:'HARITIANA',seekT:'Infos pratiques',qVisit:'Voir le site',qDl:'Télécharger',mExit:'Quitter le plein écran',landBtn:'Passer en mode paysage',landExit:'Quitter le paysage',chStage:'Fiche personnage',chBtn:'Personnage (C)',chTitle:'Fiche personnage',tProfile:'Profil',tSkills:'Compétences',tFeats:'Hauts faits',tInv:'Inventaire',tAch:'Succès',chClass:'Classe',chXP:'Expérience',chAttrs:'Attributs',chTalents:'Talents',chNote:'Niveaux auto-évalués, chacun appuyé par un projet réel.',chAchNote:'Les succès de ta partie en cours.',quickBtn:'Pressé ? Version 30 s',quickTop:'En bref',qTag:'Version express',qRole:'Développeur full-stack et designer · Antananarivo, Madagascar',qPitch:'Je conçois et développe des produits de bout en bout : application mobile React Native, back-office web, API et microservices NestJS, jusqu’au déploiement en production. Avec 5 ans de design derrière moi, je soigne autant l’interface que l’architecture.',qNums:'En chiffres',qProjects:'Projets clés',qStack:'Stack',qPlay:'Jouer quand même',qClassic:'Tout lire en détail',qContact:'Me contacter',sndOn:'Son : oui',sndOff:'Son : non',musOn:'Musique : oui',musOff:'Musique : non',cv:'Mon CV',classic:'Mode classique',full:'Plein écran',fullExit:'Quitter le plein écran',lang:'EN',langLabel:'Switch to English',
+fr:{readMore:'Lire plus',readLess:'Réduire',copyLink:'Copier le lien',copied:'Lien copié',tNext:'Prochaine découverte {d}',toRight:'▸ à droite',toLeft:'◂ à gauche',brand:'HARITIANA',seekT:'Infos pratiques',qVisit:'Voir le site',qDl:'Télécharger',mExit:'Quitter le plein écran',landBtn:'Passer en mode paysage',landExit:'Quitter le paysage',chStage:'Fiche personnage',chBtn:'Personnage (C)',chTitle:'Fiche personnage',tProfile:'Profil',tSkills:'Compétences',tFeats:'Hauts faits',tInv:'Inventaire',tAch:'Succès',chClass:'Classe',chXP:'Expérience',chAttrs:'Attributs',chTalents:'Talents',chNote:'Niveaux auto-évalués, chacun appuyé par un projet réel.',chAchNote:'Les succès de ta partie en cours.',quickBtn:'Pressé ? Version 30 s',quickTop:'En bref',qTag:'Version express',qRole:'Développeur full-stack et designer · Antananarivo, Madagascar',qPitch:'Je conçois et développe des produits de bout en bout : application mobile React Native, back-office web, API et microservices NestJS, jusqu’au déploiement en production. Avec 5 ans de design derrière moi, je soigne autant l’interface que l’architecture.',qNums:'En chiffres',qProjects:'Projets clés',qStack:'Stack',qPlay:'Jouer quand même',qClassic:'Tout lire en détail',qContact:'Me contacter',sndOn:'Son : oui',sndOff:'Son : non',musOn:'Musique : oui',musOff:'Musique : non',cv:'Mon CV',classic:'Mode classique',full:'Plein écran',fullExit:'Quitter le plein écran',lang:'EN',langLabel:'Switch to English',
 canvas:'Monde en pixel art du portfolio de Haritiana. Utilise les flèches pour avancer, Espace pour sauter, E pour interagir. Tout le contenu est aussi disponible dans le mode classique sous le jeu.',
-introTag:'Portfolio jouable',introTitle:'Salut, moi c’est Haritiana',introText:'Développeur full-stack et designer. Mon portfolio est un petit jeu : avance dans le monde et approche-toi des panneaux, coffres et drapeaux pour découvrir mon travail.',
+introTag:'Portfolio jouable',introTitle:'Salut, moi c’est Haritiana',introText:'Développeur full-stack et designer. Approche-toi des panneaux et des coffres pour découvrir mon travail.',
 kMove:'Avancer et reculer',kJump:'Sauter (et écraser les bugs)',kAct:'Lire, ouvrir, interagir',kKeysMove:'← → / Q D',kKeysJump:'Espace / ↑',kKeysAct:'E / Entrée',
 play:'Jouer',cont:'Continuer',restart:'Recommencer',seeClassic:'Voir en mode classique',
 endTag:'Partie terminée',endTitle:'Portfolio exploré à 100 %',endText:'Merci d’avoir joué jusqu’au bout. Tu as tout vu : mes métiers, Nona, mes quêtes et mon parcours.',contactMe:'Me contacter',keepExploring:'Continuer à explorer',
 close:'Fermer',padLabel:'Commandes tactiles',padLeft:'Gauche',padRight:'Droite',padAct:'Interagir',padJump:'Sauter',jumpBtn:'Saut',
-rotate:'Tourne ton téléphone pour jouer en grand.',hint:'Sprites du personnage, des bugs et des commits générés avec SpriteCook. Monde et moteur codés à la main.',
-cTitle:'Le portfolio, en mode classique',cLead:'Tout ce qu’on trouve dans le jeu, sur une seule page. Développeur full-stack chez RAZONE à Antananarivo depuis 2025, avec 5 ans de design graphique, de la photo et de la vidéo, et un pied dans le jeu vidéo.',
+rotate:'Tourne ton téléphone pour jouer en grand.',hint:'Sprites du personnage, des bugs et des commits générés avec SpriteCook. Monde et moteur codés en JavaScript, sans librairie.',
+cTitle:'Le portfolio, en mode classique',cLead:'Tout le jeu, sur une seule page.',
 navAria:'Sections du portfolio',navMet:'Métiers',navNona:'Nona',navProj:'Projets',navParc:'Parcours',navContact:'Contact',cL1:'Niveau 1 · Les métiers',cL2:'Niveau 2 · Nona',cL3:'Niveau 3 · Les quêtes',cL4:'Niveau 4 · Le parcours',cL5:'Fin de partie · Contact',cBonus:'Bonus · Les coulisses',
 footer:'Haritiana · portfolio jouable, codé à la main en JavaScript',lbLabel:'Image agrandie',lbPrev:'Image précédente',lbNext:'Image suivante',zoom:'Agrandir : ',
 commits:'Commits',found:'lieux découverts',tTime:'TEMPS',loading:'Chargement du monde',tBest:'RECORD',timeLbl:'temps de jeu',bestLbl:'record',fName:'Ton nom',fEmail:'Ton e-mail',fMsg:'Ton message',fSend:'Envoyer le message',fSending:'Envoi…',fOk:'Message envoyé, merci ! Je te réponds vite.',fErr:'Envoi impossible pour le moment. Écris-moi directement à l’adresse ci-dessous.',fMailto:'Ton application mail s’ouvre avec le message prêt à partir.',fOr:'Ou directement :',newBest:'Nouveau record : {t}',gotCommits:'commits ramassés',fixed:'bugs corrigés',
@@ -391,15 +403,15 @@ aTag:'Bonus',aP1:'Mon premier mini-jeu : saute les bugs, ramasse les commits. Ce
 mTag:'Fin de partie',mTitle:'On travaille ensemble ?',mText:'Tu as exploré {f} lieux sur {n} et ramassé {c} commits. Pour un projet, un poste ou juste un échange :',
 sTag:'Coffre secret',sTitle:'Les coulisses',sText:'Bravo, tu as ramassé tous les commits ! Quelques choses qu’on ne voit pas dans un CV :',
 sFacts:['Je parle français et anglais couramment, et je suis certifié TESOL/TEFL pour enseigner l’anglais.','En dehors du code : scoutisme, photographie et bénévolat associatif.','Ce jeu : un moteur écrit à la main, sans librairie, plus de 30 sprites générés avec SpriteCook et des bruitages synthétisés en direct.','Mes premiers pas en dev : un BTS Multimédia, puis une formation intensive chez Inclusiv Academy.']},
-en:{brand:'HARITIANA',seekT:'Quick facts',qVisit:'Visit the site',qDl:'Download',mExit:'Exit full screen',landBtn:'Switch to landscape',landExit:'Exit landscape',chStage:'Character sheet',chBtn:'Character (C)',chTitle:'Character sheet',tProfile:'Profile',tSkills:'Skills',tFeats:'Feats',tInv:'Inventory',tAch:'Achievements',chClass:'Class',chXP:'Experience',chAttrs:'Attributes',chTalents:'Talents',chNote:'Self-assessed levels, each backed by a real project.',chAchNote:'Achievements from your current run.',quickBtn:'In a hurry? 30-second version',quickTop:'At a glance',qTag:'Quick version',qRole:'Full-stack developer and designer · Antananarivo, Madagascar',qPitch:'I design and build products end to end: React Native mobile app, web back office, NestJS API and microservices, all the way to production. With 5 years of design behind me, I care as much about the interface as the architecture.',qNums:'In numbers',qProjects:'Key projects',qStack:'Stack',qPlay:'Play anyway',qClassic:'Read everything',qContact:'Contact me',sndOn:'Sound: on',sndOff:'Sound: off',musOn:'Music: on',musOff:'Music: off',cv:'Resume',classic:'Classic view',full:'Full screen',fullExit:'Exit full screen',lang:'FR',langLabel:'Passer en français',
+en:{readMore:'Read more',readLess:'Show less',copyLink:'Copy link',copied:'Link copied',tNext:'Next discovery {d}',toRight:'to the right ▸',toLeft:'◂ to the left',brand:'HARITIANA',seekT:'Quick facts',qVisit:'Visit the site',qDl:'Download',mExit:'Exit full screen',landBtn:'Switch to landscape',landExit:'Exit landscape',chStage:'Character sheet',chBtn:'Character (C)',chTitle:'Character sheet',tProfile:'Profile',tSkills:'Skills',tFeats:'Feats',tInv:'Inventory',tAch:'Achievements',chClass:'Class',chXP:'Experience',chAttrs:'Attributes',chTalents:'Talents',chNote:'Self-assessed levels, each backed by a real project.',chAchNote:'Achievements from your current run.',quickBtn:'In a hurry? 30-second version',quickTop:'At a glance',qTag:'Quick version',qRole:'Full-stack developer and designer · Antananarivo, Madagascar',qPitch:'I design and build products end to end: React Native mobile app, web back office, NestJS API and microservices, all the way to production. With 5 years of design behind me, I care as much about the interface as the architecture.',qNums:'In numbers',qProjects:'Key projects',qStack:'Stack',qPlay:'Play anyway',qClassic:'Read everything',qContact:'Contact me',sndOn:'Sound: on',sndOff:'Sound: off',musOn:'Music: on',musOff:'Music: off',cv:'Resume',classic:'Classic view',full:'Full screen',fullExit:'Exit full screen',lang:'FR',langLabel:'Passer en français',
 canvas:'Pixel art world of Haritiana’s portfolio. Use the arrow keys to move, Space to jump, E to interact. All the content is also available in the classic view below the game.',
-introTag:'Playable portfolio',introTitle:'Hi, I’m Haritiana',introText:'Full-stack developer and designer. My portfolio is a small game: walk through the world and get close to signs, chests and flags to discover my work.',
+introTag:'Playable portfolio',introTitle:'Hi, I’m Haritiana',introText:'Full-stack developer and designer. Walk up to signs and chests to discover my work.',
 kMove:'Move left and right',kJump:'Jump (and squash bugs)',kAct:'Read, open, interact',kKeysMove:'← → / A D',kKeysJump:'Space / ↑',kKeysAct:'E / Enter',
 play:'Play',cont:'Continue',restart:'Start over',seeClassic:'See the classic view',
 endTag:'Game complete',endTitle:'Portfolio 100% explored',endText:'Thanks for playing until the end. You’ve seen it all: my crafts, Nona, my quests and my journey.',contactMe:'Contact me',keepExploring:'Keep exploring',
 close:'Close',padLabel:'Touch controls',padLeft:'Left',padRight:'Right',padAct:'Interact',padJump:'Jump',jumpBtn:'Jump',
-rotate:'Turn your phone sideways to play full size.',hint:'Character, bug and commit sprites generated with SpriteCook. World and engine hand-coded.',
-cTitle:'The portfolio, classic view',cLead:'Everything from the game, on a single page. Full-stack developer at RAZONE in Antananarivo since 2025, with 5 years of graphic design, photo and video work, and a foot in game development.',
+rotate:'Turn your phone sideways to play full size.',hint:'Character, bug and commit sprites generated with SpriteCook. World and engine written in JavaScript, no library.',
+cTitle:'The portfolio, classic view',cLead:'The whole game, on a single page.',
 navAria:'Portfolio sections',navMet:'Crafts',navNona:'Nona',navProj:'Projects',navParc:'Journey',navContact:'Contact',cL1:'Level 1 · Crafts',cL2:'Level 2 · Nona',cL3:'Level 3 · Quests',cL4:'Level 4 · Journey',cL5:'Game over · Contact',cBonus:'Bonus · Behind the scenes',
 footer:'Haritiana · playable portfolio, hand-coded in JavaScript',lbLabel:'Enlarged image',lbPrev:'Previous image',lbNext:'Next image',zoom:'Enlarge: ',
 commits:'Commits',found:'places discovered',tTime:'TIME',loading:'Loading the world',tBest:'BEST',timeLbl:'play time',bestLbl:'best',fName:'Your name',fEmail:'Your email',fMsg:'Your message',fSend:'Send message',fSending:'Sending…',fOk:'Message sent, thank you! I will reply soon.',fErr:'Sending failed for now. Write to me directly at the address below.',fMailto:'Your mail app is opening with the message ready to send.',fOr:'Or directly:',newBest:'New record: {t}',gotCommits:'commits collected',fixed:'bugs fixed',
@@ -534,16 +546,16 @@ const numsHTML=()=>NUMS.map((n)=>'<div class="num"><b style="color:'+n[3]+'">'+n
 const stackHTML=()=>'<div class="chips">'+STACK.map((c)=>'<span class="chip">'+esc(c)+'</span>').join('')+'</div>';
 const factsHTML=()=>'<ul>'+tr('sFacts').map((f)=>'<li>'+esc(f)+'</li>').join('')+'</ul>';
 const fill=(id,arr,fn)=>{document.getElementById(id).innerHTML=arr.map(fn).join('');};
-function renderClassic(){
-fill('cMetiers',METIERS,(m)=>'<div class="tile"><p class="tg" style="color:'+m.col+'">'+esc(m.short)+'</p><h4>'+esc(L(m.label))+'</h4><p>'+esc(L(m.lore))+'</p>'+vidHTML(m)+galHTML(m.gal)+'<div class="chips" style="margin-top:10px">'+m.stats.map((s)=>'<span class="chip">'+esc(L(s[0]))+(s[1]&&typeof s[1]==='object'?' · '+esc(L(s[1])):'')+'</span>').join('')+'</div></div>');
-fill('cNona',[0],()=>'<div class="tile" style="grid-column:1/-1"><h4>'+esc(tr('cNonaTitle'))+'</h4><p>'+esc(tr('cNonaText'))+'</p>'+dlHTML(QUESTS.find((q)=>q.title==='Nona'))+galHTML('nona')+'<div class="nums" style="grid-template-columns:repeat(auto-fit,minmax(160px,1fr))">'+numsHTML()+'</div>'+stackHTML()+'</div>');
 function dlBtns(q){return (q&&q.dl?q.dl:[]).map((d)=>'<a class="btn dl" href="'+d[1]+'" target="_blank" rel="noopener">'+esc(tr('qDl'))+' · '+esc(d[0])+'</a>').join('');}
 function visitBtn(q){return q&&q.url?'<a class="btn" href="'+q.url+'" target="_blank" rel="noopener">'+esc(tr('qVisit'))+' · '+esc(q.url.replace('https://',''))+'</a>':'';}
 function dlHTML(q){const b=visitBtn(q)+dlBtns(q);return b?'<p class="links">'+b+'</p>':'';}
 function moreHTML(q){const b=visitBtn(q)+dlBtns(q);return (q.more?'<ul class="more">'+q.more.map((m)=>'<li>'+esc(L(m))+'</li>').join('')+'</ul>':'')+(b?'<p class="links">'+b+'</p>':'');}
+function renderClassic(){
+fill('cMetiers',METIERS,(m)=>'<div class="tile"><p class="tg" style="color:'+m.col+'">'+esc(m.short)+'</p><h4>'+esc(L(m.label))+'</h4><p>'+esc(L(m.lore))+'</p>'+vidHTML(m)+galHTML(m.gal)+'<div class="chips" style="margin-top:10px">'+m.stats.map((s)=>'<span class="chip">'+esc(L(s[0]))+(s[1]&&typeof s[1]==='object'?' · '+esc(L(s[1])):'')+'</span>').join('')+'</div></div>');
+fill('cNona',[0],()=>'<div class="tile" style="grid-column:1/-1"><h4>'+esc(tr('cNonaTitle'))+'</h4><p>'+esc(tr('cNonaText'))+'</p>'+dlHTML(QUESTS.find((q)=>q.title==='Nona'))+galHTML('nona')+'<div class="nums" style="grid-template-columns:repeat(auto-fit,minmax(160px,1fr))">'+numsHTML()+'</div>'+stackHTML()+'</div>');
 fill('cQuetes',CLASSIC_Q,(q)=>'<div class="tile"><p class="tg" style="color:'+q.col+'">'+esc(L(q.tag))+'</p><h4>'+esc(L(q.title))+'</h4><p>'+esc(L(q.text))+'</p>'+moreHTML(q)+(q.gal&&q.gal!=='nona'?galHTML(q.gal):'')+'</div>');
 fill('cParcours',STEPS,(q)=>'<div class="tile"><p class="tg" style="color:'+q.col+'">'+esc(L(q.when))+'</p><h4>'+esc(L(q.title))+'</h4><p>'+esc(L(q.text))+'</p></div>');
-fill('cBonus',[0],()=>'<div class="tile" style="grid-column:1/-1"><h4>'+esc(tr('sTitle'))+'</h4>'+factsHTML()+'</div>');}
+}
 
 const cv=document.getElementById('cv'),ctx=cv.getContext('2d');ctx.imageSmoothingEnabled=false;
 let W=640;const H=360,GY=300,WORLD=7640;
@@ -623,8 +635,13 @@ if(o.type==='flag'){const s=o.s;return '<p class="tag" style="color:'+s.col+'">'
 if(o.type==='mail')return '<p class="tag" style="color:var(--coral)">'+esc(tr('mTag'))+'</p><h2 id="ptitle">'+esc(tr('mTitle'))+'</h2><p>'+esc(fmt(tr('mText'),{f:found.size+(found.has(o.id)?0:1),n:INTER.length,c:commits}))+'</p><h3>'+esc(tr('seekT')).toUpperCase()+'</h3>'+seekHTML()+'<form class="cform" id="cform" novalidate><label>'+esc(tr('fName'))+'<input name="name" required autocomplete="name" maxlength="80"></label><label>'+esc(tr('fEmail'))+'<input name="email" type="email" required autocomplete="email" maxlength="120"></label><label>'+esc(tr('fMsg'))+'<textarea name="message" rows="4" required maxlength="3000"></textarea></label><input class="hp" name="_gotcha" tabindex="-1" autocomplete="off" aria-hidden="true"><button class="btn primary" type="submit">'+esc(tr('fSend'))+'</button><p class="fmsg" role="status" aria-live="polite"></p></form><p style="margin:10px 0 0;color:var(--muted)">'+esc(tr('fOr'))+'</p><div class="row"><a class="btn" href="mailto:'+EMAIL+'">'+EMAIL+'</a><a class="btn" href="'+GH+'">GitHub</a><a class="btn" href="'+LI+'">LinkedIn</a>'+cvButtons()+'</div>';
 if(o.type==='secret')return '<p class="tag" style="color:var(--pink)">'+esc(tr('sTag'))+'</p><h2 id="ptitle">'+esc(tr('sTitle'))+'</h2><p>'+esc(tr('sText'))+'</p>'+factsHTML()+'<div class="nums"><div class="num"><b style="color:var(--gold)">'+commits+'/'+coins.length+'</b><span>'+esc(tr('gotCommits'))+'</span></div><div class="num"><b style="color:var(--coral)">'+squashed+'/'+bugs.length+'</b><span>'+esc(tr('fixed'))+'</span></div></div>';
 return '';}
+
+function track(path,title){try{if(window.goatcounter&&window.goatcounter.count)window.goatcounter.count({path:path,title:title,event:true});}catch(e){}}
+function qslug(q){const t=typeof q.title==='string'?q.title:q.title.fr;return t.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');}
+function clampPanel(o){const kids=[...pbody.children];const ps=kids.filter((c)=>c.tagName==='P'&&!c.classList.contains('tag')&&!c.classList.contains('links'));const uls=kids.filter((c)=>c.tagName==='UL');if(!ps.length&&!uls.length)return;const first=ps[0];if(first)first.classList.add('pcl');ps.slice(1).forEach((x)=>x.classList.add('phid'));uls.forEach((x)=>x.classList.add('phid'));const over=first&&first.scrollHeight>first.clientHeight+2;if(!over&&ps.length<2&&!uls.length){if(first)first.classList.remove('pcl');}else{const b=document.createElement('button');b.type='button';b.className='rdm';b.setAttribute('aria-expanded','false');b.textContent=tr('readMore');b.addEventListener('click',()=>{const ex=pbody.classList.toggle('pexp');b.setAttribute('aria-expanded',ex?'true':'false');b.textContent=tr(ex?'readLess':'readMore');if(ex)track('lire-plus','Lire plus (jeu)');});(first||uls[0]).after(b);}
+if(o.q){const c=document.createElement('button');c.type='button';c.className='cpl';c.textContent=tr('copyLink');c.addEventListener('click',()=>{const u=location.origin+location.pathname+'#'+qslug(o.q);const ok=()=>{c.textContent=tr('copied');};try{navigator.clipboard.writeText(u).then(ok,()=>{prompt('',u);});}catch(e){prompt('',u);}});const h=pbody.querySelector('h2');if(h)h.after(c);}}
 const panel=document.getElementById('panel'),pbody=document.getElementById('pbody'),pclose=document.getElementById('pclose');let lastFocus=null,openObj=null;
-function openPanel(o){openObj=o;pbody.innerHTML=panelHTML(o);panel.hidden=false;paused=true;lastFocus=document.activeElement;pclose.focus();
+function openPanel(o){openObj=o;pbody.innerHTML=panelHTML(o);pbody.classList.remove('pexp');panel.hidden=false;if(o.type!=='mail'&&o.type!=='secret')clampPanel(o);paused=true;lastFocus=document.activeElement;pclose.focus();track('ouvre-'+(o.q?qslug(o.q):o.type+'-'+o.id),'Panneau : '+(o.q?L(o.q.title):o.type));
 if((o.type==='chest'||o.type==='secret')&&!o.open){o.open=true;o.ot=0;if(o.type==='secret'){SFX.open();save();hud();}}
 if(o.type!=='secret'&&!found.has(o.id)){found.add(o.id);hud();SFX.open();save();burst(o.x,(o.y||GY)-40,'#6FE3C1',14);}}
 function closePanel(){panel.hidden=true;paused=false;openObj=null;keys.act=false;if(lastFocus&&lastFocus.focus)lastFocus.focus();if(found.size===INTER.length&&!doneShown){doneShown=true;save();showEnd();}}
@@ -674,11 +691,11 @@ const canFS=!!(wrap.requestFullscreen||wrap.webkitRequestFullscreen)&&(document.
 function fsUI(){fsBtn.textContent=tr(fsEl()?'fullExit':'full');}
 if(canFS){fsBtn.hidden=false;fsBtn.addEventListener('click',()=>{try{if(fsEl()){(document.exitFullscreen||document.webkitExitFullscreen).call(document);}else{const p=(wrap.requestFullscreen||wrap.webkitRequestFullscreen).call(wrap);if(p&&p.then)p.then(()=>{try{screen.orientation&&screen.orientation.lock&&screen.orientation.lock('landscape').catch(()=>{});}catch(e){}}).catch(()=>{});}}catch(e){}});document.addEventListener('fullscreenchange',fsUI);document.addEventListener('webkitfullscreenchange',fsUI);}
 const intro=document.getElementById('intro'),playBtn=document.getElementById('play');
-function start(){if(started)return;started=true;intro.hidden=true;audio();if(MUS.on)musicStart();langsPlayed.add(LANG);}
+function start(){if(started)return;started=true;intro.hidden=true;track('jeu-demarre','Jeu démarré');audio();if(MUS.on)musicStart();langsPlayed.add(LANG);}
 const hadSave=load();
 function playUI(){playBtn.textContent=hadSave?tr('cont')+' · '+found.size+'/'+INTER.length:tr('play');}
 if(hadSave){const rb=document.getElementById('restart');rb.hidden=false;rb.addEventListener('click',()=>{resetGame();start();});}
-playBtn.addEventListener('click',start);
+playBtn.addEventListener('click',start);intro.addEventListener('click',(e)=>{if(e.target===intro)start();});
 const quick=document.getElementById('quick'),qBody=document.getElementById('qBody');
 const sheet=document.getElementById('sheet'),sheetBody=document.getElementById('sheetBody');let sheetTab='profile',sheetPrevPause=false;
 function pips(n,c){let h='<span class="pips" style="--c:'+c+'" aria-hidden="true">';for(let i=0;i<4;i++)h+='<i'+(i<=n?' class="on"':'')+'></i>';return h+'</span>';}
@@ -698,7 +715,7 @@ sheet.addEventListener('keydown',(e)=>{const t=e.target.closest&&e.target.closes
 document.getElementById('charTop').addEventListener('click',openSheet);document.getElementById('charStage').addEventListener('click',openSheet);
 const landBtn=document.getElementById('landBtn'),landExit=document.getElementById('landExit');
 const COARSE=window.matchMedia&&window.matchMedia('(pointer:coarse)').matches;
-function fitView(){const st=document.getElementById('stage');let nw=640;if(nw!==W){W=nw;cv.width=W;cv.height=H;ctx.imageSmoothingEnabled=false;camX=camT=Math.max(0,Math.min(WORLD-W,hero.x-W*0.38));}}
+function fitView(){const st=document.getElementById('stage');const por=COARSE&&window.innerHeight>window.innerWidth&&!document.body.classList.contains('force-land')&&!fsEl();document.body.classList.toggle('portrait',por);let nw=por?288:640;if(nw!==W){W=nw;cv.width=W;cv.height=H;ctx.imageSmoothingEnabled=false;camX=camT=Math.max(0,Math.min(WORLD-W,hero.x-W*0.38));}}
 let VPMETA=null,VPORIG='';function vpLock(on){if(!VPMETA){VPMETA=document.querySelector('meta[name=viewport]');if(!VPMETA){VPMETA=document.createElement('meta');VPMETA.name='viewport';VPMETA.content='width=device-width,initial-scale=1';document.head.appendChild(VPMETA);}VPORIG=VPMETA.content;}VPMETA.content=on?'width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover':VPORIG;}
 function sizeForced(){const w=wrap.style;if(document.body.classList.contains('force-land')){const vv=window.visualViewport;const vw=Math.round(vv?vv.width:window.innerWidth),vh=Math.round(vv?vv.height:window.innerHeight);w.width=vh+'px';w.height=vw+'px';w.left=vw+'px';w.top='0px';}else{w.width='';w.height='';w.left='';w.top='';}}
 function mgUpdate(){document.body.classList.toggle('mgame',document.body.classList.contains('force-land')||(!!fsEl()&&COARSE));vpLock(document.body.classList.contains('mgame'));sizeForced();requestAnimationFrame(()=>{fitView();requestAnimationFrame(fitView);});}
@@ -726,12 +743,12 @@ applyLang();
 const KM={ArrowLeft:'left',KeyA:'left',KeyQ:'left',ArrowRight:'right',KeyD:'right',ArrowUp:'jump',KeyW:'jump',KeyZ:'jump',Space:'jump',KeyE:'act',Enter:'act'};
 window.addEventListener('keydown',(e)=>{if(quick.open||sheet.open)return;if(!lb.hidden){if(['Escape','ArrowRight','ArrowLeft'].indexOf(e.code)>=0)e.preventDefault();if(e.code==='Escape')closeLB();if(e.code==='ArrowRight')stepLB(1);if(e.code==='ArrowLeft')stepLB(-1);return;}if(!endEl.hidden){if(e.code==='Escape'){e.preventDefault();hideEnd();}return;}if(!panel.hidden){if(e.code==='Escape'){e.preventDefault();closePanel();}return;}if(e.code==='KeyC'&&!e.repeat&&!e.ctrlKey&&!e.metaKey){e.preventDefault();openSheet();return;}
 const k=KM[e.code];if(!k)return;const tg=e.target;if(tg&&tg.closest&&tg.closest('a,button')&&(e.code==='Enter'||e.code==='Space'))return;const r=document.getElementById('stage').getBoundingClientRect();if(r.bottom<0||r.top>window.innerHeight)return;
-if(!started){if(k==='act'||k==='jump'){e.preventDefault();start();}return;}
+if(!started){e.preventDefault();start();if(k==='act'||k==='jump')return;}
 e.preventDefault();if(!e.repeat){if(k==='act')actQ=true;if(k==='jump')jumpQ=true;}keys[k]=true;});
 window.addEventListener('keyup',(e)=>{const k=KM[e.code];if(k)keys[k]=false;});
 document.querySelectorAll('#pad button').forEach((b)=>{const k=b.dataset.k;const on=(e)=>{e.preventDefault();if(!started)start();keys[k]=true;if(k==='act')actQ=true;if(k==='jump')jumpQ=true;try{b.setPointerCapture(e.pointerId);}catch(err){}};const off=()=>{keys[k]=false;};b.addEventListener('pointerdown',on);b.addEventListener('pointerup',off);b.addEventListener('pointercancel',off);b.addEventListener('lostpointercapture',off);b.addEventListener('contextmenu',(e)=>e.preventDefault());});
 function burst(x,y,col,n){for(let i=0;i<n;i++)parts.push({x:x,y:y,vx:(rnd()-0.5)*4,vy:-rnd()*4-1,life:0.6+rnd()*0.5,col:col,s:rnd()<.5?2:3});}
-function update(dt){t+=dt;if(toastT>0){toastT-=dt;if(toastT<=0)toastEl.classList.remove('on');}
+let idleT=0;function update(dt){t+=dt;if(started&&panel.hidden&&endEl.hidden&&!keys.left&&!keys.right&&Math.abs(hero.vx)<0.05&&hero.ground){idleT+=dt;if(idleT>7){idleT=-9;const rest=INTER.filter((o)=>!found.has(o.id)&&o.type!=='secret');if(rest.length){const n=rest.reduce((a,b)=>Math.abs(b.x-hero.x)<Math.abs(a.x-hero.x)?b:a);toast(fmt(tr('tNext'),{d:tr(n.x>hero.x?'toRight':'toLeft')}));}}}else if(idleT>0)idleT=0;if(toastT>0){toastT-=dt;if(toastT<=0)toastEl.classList.remove('on');}
 parts=parts.filter((p)=>{p.life-=dt;p.x+=p.vx;p.y+=p.vy;p.vy+=0.25;return p.life>0;});
 bugs.forEach((b)=>{if(!b.alive){b.sq-=dt;return;}b.x+=b.dir*0.6;if(b.x<b.a){b.x=b.a;b.dir=1;}if(b.x>b.b){b.x=b.b;b.dir=-1;}});
 NPCS.forEach((n)=>{const d=Math.abs(hero.x-n.x);const nr=started&&d<110;if(nr&&!n.near){n.chars=0;n.t=0;}n.near=nr;if(nr){n.chars+=dt*38;n.t+=dt;const line=npcL(n)[n.li%npcL(n).length];if(n.t>Math.max(2.6,line.length/38+1.8)){n.li++;n.chars=0;n.t=0;}}});
@@ -821,9 +838,16 @@ if(near&&started&&!paused){const sx=Math.round(near.x-camX);const ty=near.type;c
 if(!started){ctx.fillStyle='rgba(12,10,22,0.25)';ctx.fillRect(0,0,W,H);}}
 let last=performance.now(),accum=0;
 function frame(now){accum+=Math.min(0.1,(now-last)/1000);last=now;const step=1/60;while(accum>=step){update(step);accum-=step;}draw();requestAnimationFrame(frame);}
+
+(function(){const h=decodeURIComponent((location.hash||'').slice(1)).toLowerCase();if(!h||document.getElementById(h))return;const o=objs.find((x)=>(x.q&&qslug(x.q)===h)||(x.type===h));if(!o)return;track('lien-direct-'+h,'Lien direct : '+h);setTimeout(()=>{document.getElementById('stage').scrollIntoView({block:'center'});openPanel(o);},400);})();
+if(reduce&&!location.hash){setTimeout(()=>{const c=document.getElementById('classique');if(c)c.scrollIntoView();},300);}
 const go=()=>requestAnimationFrame(frame);
 if(document.fonts&&document.fonts.load){Promise.race([document.fonts.load('8px Silkscreen'),new Promise((r)=>setTimeout(r,1500))]).then(go);}else go();
 })();
+
+(function(){const root=document.getElementById('classique');if(!root)return;const T=(k)=>{const en=document.documentElement.lang==='en';return {readMore:en?'Read more':'Lire plus',readLess:en?'Show less':'Réduire'}[k];};
+function setup(){root.querySelectorAll('.tile').forEach((t)=>{if(t.dataset.cl)return;const p=[...t.children].find((c)=>c.tagName==='P'&&!c.classList.contains('tg')&&!c.classList.contains('links'));const ul=[...t.children].find((c)=>c.tagName==='UL');if(!p&&!ul)return;t.dataset.cl='1';t.classList.add('cl');const long=ul||(p&&p.scrollHeight>p.clientHeight+2);if(!long){t.classList.remove('cl');return;}const b=document.createElement('button');b.type='button';b.className='rdm';b.setAttribute('aria-expanded','false');b.textContent=T('readMore');b.addEventListener('click',()=>{const o=t.classList.toggle('cl');b.setAttribute('aria-expanded',o?'false':'true');b.textContent=T(o?'readMore':'readLess');});(ul||p).after(b);});}
+setup();new MutationObserver(()=>setup()).observe(root,{childList:true,subtree:true});})();
 
 (function(){const root=document.getElementById('classique');if(!root||!('IntersectionObserver' in window))return;const rm=matchMedia('(prefers-reduced-motion: reduce)');let boot=true;setTimeout(()=>{boot=false;},1800);
 const io=new IntersectionObserver((es)=>{es.forEach((e)=>{if(!e.isIntersecting)return;io.unobserve(e.target);const el=e.target;if(el.classList.contains('num')){count(el);return;}el.classList.add('in');const d=parseInt(el.style.getPropertyValue('--d'))||0;setTimeout(()=>{el.classList.remove('rv','in');el.style.removeProperty('--d');},d+420);});},{threshold:.12,rootMargin:'0px 0px -6% 0px'});
