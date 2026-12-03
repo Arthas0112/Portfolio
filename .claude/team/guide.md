@@ -5,6 +5,7 @@
 - Tout tient dans `index.html` : HTML, CSS et moteur de jeu en JavaScript pur (canvas, physique, caméra, parallaxe, collisions, sauvegarde locale, sons synthétisés). Aucune librairie, aucun build.
 - Jeu de plateforme en pixel art : chaque panneau, coffre ou drapeau ouvre une partie du portfolio (métiers, Nona, quêtes, parcours, contact).
 - Le décor actuel à thème Madagascar (baobabs, ravenalas, lémurien, zébu, fody, villageois) n'a **jamais été choisi par Haritiana** : il avait été proposé par erreur lors d'une session précédente. Ce n'est pas la direction artistique du site. Ne pas l'étendre, ne pas créer de nouveaux éléments sur ce thème ; il sera remplacé par la direction que Haritiana validera.
+- Univers choisi par Haritiana (2026-12-03) : **un mélange de trois univers** — monde tech / cyber (néons, serveurs, data centers, robots), fantasy RPG classique (forêt, village, château, donjon, esprit Zelda / Final Fantasy rétro) et ville moderne de développeur (rues, bureau, café, studio). Au ui-ux-designer de proposer comment les marier (par exemple un niveau par univers, ou une ville où le médiéval et le cyber se rencontrent) et de faire valider la proposition avant toute production de sprites.
 - Mode classique sous le jeu (`#classique`), en français et en anglais (`#langBtn`).
 - Ressources : `sprites/` (WebP générés avec SpriteCook), `img/` (captures de projets en WebP), `audio/game-music.mp3` (« Calm Bay », Pixabay), `cv/` (PDF FR et EN).
 - Statistiques : GoatCounter.
