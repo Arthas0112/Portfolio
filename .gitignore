@@ -2,3 +2,4 @@
 .claude/.skipper-*
 .skipper/*
 !.skipper/receipts/
+.claude/team/iterations/*/captures/
