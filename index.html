@@ -128,7 +128,33 @@ a{color:var(--mint)}
 .classic{max-width:1080px;margin:0 auto;padding:72px 16px 80px}
 .classic h2{font-family:var(--display);font-weight:800;font-size:clamp(30px,5vw,48px);letter-spacing:-1.5px;line-height:1.05;margin:0 0 8px}
 .classic .lead{color:var(--muted);font-size:17px;max-width:62ch;margin:0 0 40px}
-.classic h3{font-family:var(--pixel);font-size:15px;color:var(--gold);margin:48px 0 14px;letter-spacing:.5px}
+.classic h3{font-family:var(--pixel);font-size:15px;color:var(--gold);margin:48px 0 14px;letter-spacing:.5px;scroll-margin-top:72px}
+.cnav{position:sticky;top:0;z-index:5;display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;margin:0 -16px;padding:10px 16px;background:rgba(17,14,28,.94);border-bottom:1px solid rgba(255,255,255,.06)}.cnav::-webkit-scrollbar{display:none}
+.cnav a{flex:0 0 auto;display:inline-flex;align-items:center;min-height:44px;padding:0 14px;border-radius:999px;border:1.5px solid var(--line);color:inherit;text-decoration:none;font-weight:600;font-size:14px}.cnav a:hover{border-color:var(--gold)}.cnav a.cv{margin-left:auto;border-color:var(--gold);color:var(--gold)}
+#cvTop{border-color:var(--gold);color:var(--gold)}
+.dio{position:relative;height:clamp(150px,22vw,220px);border-radius:14px;overflow:hidden;margin:0 0 28px;border:1px solid var(--line);background:#141127;image-rendering:pixelated}
+.dio .ly{position:absolute;left:-12%;right:-12%;bottom:18px;background-repeat:repeat-x;background-position:0 100%;background-size:auto 100%;will-change:transform}
+.dio .sky{inset:0;background:url(sprites/bg-sky-night.webp) center/cover;left:0;right:0}
+.dio .mount{height:78%;background-image:url(sprites/bg-mount.webp);opacity:.9}
+.dio .hills{height:62%;background-image:url(sprites/bg-hills.webp)}
+.dio .jungle{height:56%;bottom:14px;background-image:url(sprites/bg-jungle.webp)}
+.dio .ground{position:absolute;left:0;right:0;bottom:0;height:22px;background:url(sprites/ground.webp) 0 0/auto 64px repeat-x}
+.dio .runner{position:absolute;bottom:16px;left:0;width:86px;height:86px;background:url(sprites/hero-idle.webp) 0 0/720px 90px;transform:translateX(62vw);transform:translateX(min(62vw,640px))}
+.dio .lem{position:absolute;bottom:18px;left:0;width:52px;height:60px;background:url(sprites/lemur-idle.webp) 0 0/416px 60px;transform:translateX(min(52vw,560px));opacity:0}
+.dio.go .runner{background:url(sprites/hero-run.webp) 0 0/688px 86px;animation:dioRun 2.6s cubic-bezier(0.23,1,0.32,1) forwards,dioFrames .55s steps(8) infinite}
+.dio.done .runner{background:url(sprites/hero-wave.webp) 0 0/720px 90px;width:90px;height:90px;animation:dioFrames90 .9s steps(8) 2;transform:translateX(min(62vw,640px))}
+.dio.done .lem{opacity:1;transition:opacity .2s ease-out;animation:dioLem .8s steps(8) infinite}
+@keyframes dioRun{from{transform:translateX(-90px)}to{transform:translateX(min(62vw,640px))}}
+@keyframes dioFrames{to{background-position:-688px 0}}
+@keyframes dioFrames90{to{background-position:-720px 0}}
+@keyframes dioLem{to{background-position:-416px 0}}
+.classic h3.lv{clip-path:inset(0 100% 0 0)}
+.classic h3.lv.in{clip-path:inset(0 0 0 0);transition:clip-path .42s steps(7,end)}
+@media (hover:hover) and (pointer:fine){.classic .tile{transition:transform 160ms cubic-bezier(0.23,1,0.32,1),box-shadow 160ms cubic-bezier(0.23,1,0.32,1),border-color 160ms ease}.classic .tile:hover{transform:translate(-3px,-3px);box-shadow:5px 5px 0 #0B0914,5px 5px 0 1px var(--line);border-color:rgba(255,196,107,.45)}}
+.cnav a.on{border-color:var(--gold);color:var(--gold)}
+@media (prefers-reduced-motion:reduce){.dio .ly{transform:none!important}.dio.go .runner{animation:none}.dio.done .runner,.dio.done .lem{animation:none}.classic h3.lv{clip-path:none}.classic h3.lv.in{transition:none}.classic .tile{transition:border-color 160ms ease!important}.classic .tile:hover{transform:none!important}}
+
+#cQuetes{grid-template-columns:repeat(auto-fill,minmax(min(100%,420px),1fr));align-items:start}#cParcours{grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr))}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:14px}
 .tile{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:18px}
 .tile h4{margin:0 0 6px;font-family:var(--display);font-size:20px;font-weight:800}
@@ -137,7 +163,7 @@ a{color:var(--mint)}
 .tile .tg{font-family:var(--pixel);font-size:12px;margin:0 0 6px}
 .contact{display:flex;flex-wrap:wrap;gap:10px}
 footer{text-align:center;color:var(--muted);font-size:13px;padding:24px 16px 40px}
-@media (max-width:560px){.hud .box{font-size:11px;padding:4px 7px}.xpbar{width:56px}.stat{grid-template-columns:100px 1fr 40px}.nums{grid-template-columns:1fr 1fr}.map{width:80%;bottom:6px}.top .btn{padding:0 12px}}
+@media (max-width:560px){.hud .box{font-size:11px;padding:4px 7px}.xpbar{width:56px}.stat{grid-template-columns:100px 1fr 40px}.nums{grid-template-columns:1fr 1fr}.map{width:80%;bottom:6px}.top .btn{padding:0 12px}.top{flex-wrap:nowrap;gap:10px}.tools{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;-webkit-mask-image:linear-gradient(90deg,#000 88%,transparent)}.tools::-webkit-scrollbar{display:none}.top .btn{flex:0 0 auto;font-size:13px}.brand{font-size:13px}#cvTop{order:-1}}
 .stage{container-type:size}
 .seeklead{margin:0 0 8px;color:var(--muted)}
 .seek{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:8px}
@@ -288,21 +314,23 @@ body.force-land .lb{inset:auto;top:0;left:100vw;width:100vh;width:100dvh;height:
 <p class="hint" data-t="hint"></p>
 </div>
 <section class="classic" id="classique">
+<div class="dio" id="dio" aria-hidden="true"><i class="ly sky"></i><i class="ly mount" data-k="0.10"></i><i class="ly hills" data-k="0.22"></i><i class="ly jungle" data-k="0.42"></i><i class="runner" id="runner"></i><i class="lem" id="lem"></i><i class="ground"></i></div>
 <h2 data-t="cTitle"></h2>
 <p class="lead" data-t="cLead"></p>
-<h3 data-t="cL1"></h3>
+<nav class="cnav" data-t-aria="navAria"><a href="#s-metiers" data-t="navMet"></a><a href="#s-nona" data-t="navNona"></a><a href="#s-projets" data-t="navProj"></a><a href="#s-parcours" data-t="navParc"></a><a href="#s-contact" data-t="navContact"></a><a class="cv" href="cv/Haritiana_Ranaivojaona_CV.pdf" target="_blank" rel="noopener" data-t="cv"></a></nav>
+<h3 id="s-metiers" data-t="cL1"></h3>
 <div class="grid" id="cMetiers"></div>
-<h3 data-t="cL2"></h3>
+<h3 id="s-nona" data-t="cL2"></h3>
 <div class="grid" id="cNona"></div>
-<h3 data-t="cL3"></h3>
+<h3 id="s-projets" data-t="cL3"></h3>
 <div class="grid" id="cQuetes"></div>
-<h3 data-t="cL4"></h3>
+<h3 id="s-parcours" data-t="cL4"></h3>
 <div class="grid" id="cParcours"></div>
 <h3 data-t="cBonus"></h3>
 <div class="grid" id="cBonus"></div>
 <h3 data-t="seekT"></h3>
 <div id="cSeek"></div>
-<h3 data-t="cL5"></h3>
+<h3 id="s-contact" data-t="cL5"></h3>
 <div class="contact">
 <a class="btn primary" href="mailto:rhartiana.fanomezana@gmail.com">rhartiana.fanomezana@gmail.com</a>
 <a class="btn" href="https://github.com/Arthas0112">GitHub</a>
@@ -334,7 +362,7 @@ endTag:'Partie terminée',endTitle:'Portfolio exploré à 100 %',endText:'Merci 
 close:'Fermer',padLabel:'Commandes tactiles',padLeft:'Gauche',padRight:'Droite',padAct:'Interagir',padJump:'Sauter',jumpBtn:'Saut',
 rotate:'Tourne ton téléphone pour jouer en grand.',hint:'Sprites du personnage, des bugs et des commits générés avec SpriteCook. Monde et moteur codés à la main.',
 cTitle:'Le portfolio, en mode classique',cLead:'Tout ce qu’on trouve dans le jeu, sur une seule page. Développeur full-stack chez RAZONE à Antananarivo depuis 2025, avec 5 ans de design graphique, de la photo et de la vidéo, et un pied dans le jeu vidéo.',
-cL1:'Niveau 1 · Les métiers',cL2:'Niveau 2 · Nona',cL3:'Niveau 3 · Les quêtes',cL4:'Niveau 4 · Le parcours',cL5:'Fin de partie · Contact',cBonus:'Bonus · Les coulisses',
+navAria:'Sections du portfolio',navMet:'Métiers',navNona:'Nona',navProj:'Projets',navParc:'Parcours',navContact:'Contact',cL1:'Niveau 1 · Les métiers',cL2:'Niveau 2 · Nona',cL3:'Niveau 3 · Les quêtes',cL4:'Niveau 4 · Le parcours',cL5:'Fin de partie · Contact',cBonus:'Bonus · Les coulisses',
 footer:'Haritiana · portfolio jouable, codé à la main en JavaScript',lbLabel:'Image agrandie',lbPrev:'Image précédente',lbNext:'Image suivante',zoom:'Agrandir : ',
 commits:'Commits',found:'lieux découverts',tTime:'TEMPS',loading:'Chargement du monde',tBest:'RECORD',timeLbl:'temps de jeu',bestLbl:'record',fName:'Ton nom',fEmail:'Ton e-mail',fMsg:'Ton message',fSend:'Envoyer le message',fSending:'Envoi…',fOk:'Message envoyé, merci ! Je te réponds vite.',fErr:'Envoi impossible pour le moment. Écris-moi directement à l’adresse ci-dessous.',fMailto:'Ton application mail s’ouvre avec le message prêt à partir.',fOr:'Ou directement :',newBest:'Nouveau record : {t}',gotCommits:'commits ramassés',fixed:'bugs corrigés',
 tBug:'Bug corrigé ! +1',tHurt:'Aïe, un bug !',tSecret:'Coffre secret débloqué au bout du chemin !',tLocked:'Coffre verrouillé : ramasse les {n} commits ({c}/{n})',
@@ -362,7 +390,7 @@ endTag:'Game complete',endTitle:'Portfolio 100% explored',endText:'Thanks for pl
 close:'Close',padLabel:'Touch controls',padLeft:'Left',padRight:'Right',padAct:'Interact',padJump:'Jump',jumpBtn:'Jump',
 rotate:'Turn your phone sideways to play full size.',hint:'Character, bug and commit sprites generated with SpriteCook. World and engine hand-coded.',
 cTitle:'The portfolio, classic view',cLead:'Everything from the game, on a single page. Full-stack developer at RAZONE in Antananarivo since 2025, with 5 years of graphic design, photo and video work, and a foot in game development.',
-cL1:'Level 1 · Crafts',cL2:'Level 2 · Nona',cL3:'Level 3 · Quests',cL4:'Level 4 · Journey',cL5:'Game over · Contact',cBonus:'Bonus · Behind the scenes',
+navAria:'Portfolio sections',navMet:'Crafts',navNona:'Nona',navProj:'Projects',navParc:'Journey',navContact:'Contact',cL1:'Level 1 · Crafts',cL2:'Level 2 · Nona',cL3:'Level 3 · Quests',cL4:'Level 4 · Journey',cL5:'Game over · Contact',cBonus:'Bonus · Behind the scenes',
 footer:'Haritiana · playable portfolio, hand-coded in JavaScript',lbLabel:'Enlarged image',lbPrev:'Previous image',lbNext:'Next image',zoom:'Enlarge: ',
 commits:'Commits',found:'places discovered',tTime:'TIME',loading:'Loading the world',tBest:'BEST',timeLbl:'play time',bestLbl:'best',fName:'Your name',fEmail:'Your email',fMsg:'Your message',fSend:'Send message',fSending:'Sending…',fOk:'Message sent, thank you! I will reply soon.',fErr:'Sending failed for now. Write to me directly at the address below.',fMailto:'Your mail app is opening with the message ready to send.',fOr:'Or directly:',newBest:'New record: {t}',gotCommits:'commits collected',fixed:'bugs fixed',
 tBug:'Bug fixed! +1',tHurt:'Ouch, a bug!',tSecret:'Secret chest unlocked at the end of the road!',tLocked:'Locked chest: collect all {n} commits ({c}/{n})',
@@ -461,6 +489,8 @@ const QUESTS=[
 {tag:{fr:'Web · photographie',en:'Web · photography'},gal:'studio3r',title:'3R Studio',url:'https://3r-studio.netlify.app',text:{fr:'Site d’un studio photo de mariage, voyage et corporate : React 19 et Vite, bilingue FR/EN, effet loupe sur l’accueil, galeries Cloudinary triées par un script qui écarte les photos avec visages.',en:'Website for a wedding, travel and corporate photo studio: React 19 and Vite, bilingual FR/EN, loupe effect on the home page, Cloudinary galleries sorted by a script that filters out photos with faces.'},more:[{fr:'Thème configurable : 4 effets, 6 palettes, 5 typographies',en:'Configurable theme: 4 effects, 6 palettes, 5 typefaces'},{fr:'Script Node.js de détection de visages via l’API Cloudinary',en:'Node.js face-detection script using the Cloudinary API'}],col:'#B79BFF'},
 {tag:'Lead · mobile + backend',gal:'miaradia',title:'MiaraDia',text:{fr:'Application de covoiturage interurbain à Madagascar pour RAZONE, dont je suis le développeur responsable : maquettes Figma, app Expo / React Native, services NestJS, back-office, paiement Mobile Money et wallet, déploiement GitLab CI/CD.',en:'Intercity carpooling app for Madagascar at RAZONE, where I am the lead developer: Figma mockups, Expo / React Native app, NestJS services, admin back office, Mobile Money and wallet payments, GitLab CI/CD deployment.'},col:'#F29BD0'},
 {tag:{fr:'Jeu',en:'Game'},title:'Bug Runner',text:{fr:'Mon premier mini-jeu de plateforme : saute les bugs, ramasse les commits. Ce monde en est la suite.',en:'My first platformer mini-game: jump over bugs, collect commits. This world is its sequel.'},col:'#8AB4FF'}];
+const QORDER=['MiaraDia','Autohub','3R Studio','Bug Runner'];
+const CLASSIC_Q=QORDER.map((t)=>QUESTS.find((q)=>q.title===t)).filter(Boolean);
 const STEPS=[
 {when:'2019 – 2022',title:{fr:'BTS Multimédia',en:'Multimedia degree (BTS)'},text:{fr:'Formation à l’ESM d’Antananarivo. Dès 2021, designer graphique et photographe en freelance : logos, affiches, identités de marque, événements.',en:'Studied at ESM in Antananarivo. From 2021, freelance graphic designer and photographer: logos, posters, brand identities, events.'},col:'#FF8A73'},
 {when:'2021 – 2023',title:{fr:'Photo, vidéo et print',en:'Photo, video and print'},text:{fr:'Opérateur caméra au Multimedia Praise Center, puis designer print chez GDC : bannières, roll-ups, affiches.',en:'Camera operator at Multimedia Praise Center, then print designer at GDC: banners, roll-ups, posters.'},col:'#FFC46B'},
@@ -501,7 +531,7 @@ function dlBtns(q){return (q&&q.dl?q.dl:[]).map((d)=>'<a class="btn dl" href="'+
 function visitBtn(q){return q&&q.url?'<a class="btn" href="'+q.url+'" target="_blank" rel="noopener">'+esc(tr('qVisit'))+' · '+esc(q.url.replace('https://',''))+'</a>':'';}
 function dlHTML(q){const b=visitBtn(q)+dlBtns(q);return b?'<p class="links">'+b+'</p>':'';}
 function moreHTML(q){const b=visitBtn(q)+dlBtns(q);return (q.more?'<ul class="more">'+q.more.map((m)=>'<li>'+esc(L(m))+'</li>').join('')+'</ul>':'')+(b?'<p class="links">'+b+'</p>':'');}
-fill('cQuetes',QUESTS,(q)=>'<div class="tile"><p class="tg" style="color:'+q.col+'">'+esc(L(q.tag))+'</p><h4>'+esc(L(q.title))+'</h4><p>'+esc(L(q.text))+'</p>'+moreHTML(q)+(q.gal&&q.gal!=='nona'?galHTML(q.gal):'')+'</div>');
+fill('cQuetes',CLASSIC_Q,(q)=>'<div class="tile"><p class="tg" style="color:'+q.col+'">'+esc(L(q.tag))+'</p><h4>'+esc(L(q.title))+'</h4><p>'+esc(L(q.text))+'</p>'+moreHTML(q)+(q.gal&&q.gal!=='nona'?galHTML(q.gal):'')+'</div>');
 fill('cParcours',STEPS,(q)=>'<div class="tile"><p class="tg" style="color:'+q.col+'">'+esc(L(q.when))+'</p><h4>'+esc(L(q.title))+'</h4><p>'+esc(L(q.text))+'</p></div>');
 fill('cBonus',[0],()=>'<div class="tile" style="grid-column:1/-1"><h4>'+esc(tr('sTitle'))+'</h4>'+factsHTML()+'</div>');}
 
@@ -784,6 +814,15 @@ function frame(now){accum+=Math.min(0.1,(now-last)/1000);last=now;const step=1/6
 const go=()=>requestAnimationFrame(frame);
 if(document.fonts&&document.fonts.load){Promise.race([document.fonts.load('8px Silkscreen'),new Promise((r)=>setTimeout(r,1500))]).then(go);}else go();
 })();
+
+(function(){const dio=document.getElementById('dio');if(!dio)return;const rm=matchMedia('(prefers-reduced-motion: reduce)');const lys=[...dio.querySelectorAll('.ly[data-k]')];let tick=false;
+function par(){tick=false;if(rm.matches)return;const r=dio.getBoundingClientRect();const vh=innerHeight;if(r.bottom<0||r.top>vh)return;const p=(r.top+r.height/2-vh/2);lys.forEach((l)=>{const k=+l.dataset.k;l.style.transform='translate3d('+(p*k*-0.6).toFixed(1)+'px,0,0)';});}
+addEventListener('scroll',()=>{if(!tick){tick=true;requestAnimationFrame(par);}},{passive:true});par();
+const io=new IntersectionObserver((es)=>{es.forEach((e)=>{if(!e.isIntersecting)return;io.unobserve(e.target);if(e.target===dio){if(rm.matches){dio.classList.add('done');return;}dio.classList.add('go');setTimeout(()=>{dio.classList.remove('go');dio.classList.add('done');},2650);}else e.target.classList.add('in');});},{threshold:.35});
+io.observe(dio);document.querySelectorAll('.classic h3').forEach((h)=>{h.classList.add('lv');io.observe(h);});
+const links=[...document.querySelectorAll('.cnav a[href^="#s-"]')];const so=new IntersectionObserver((es)=>{es.forEach((e)=>{if(e.isIntersecting){links.forEach((a)=>a.classList.toggle('on',a.getAttribute('href')==='#'+e.target.id));}});},{rootMargin:'-20% 0px -70% 0px'});
+links.forEach((a)=>{const t=document.querySelector(a.getAttribute('href'));if(t)so.observe(t);});})();
+
 </script>
 <script data-goatcounter="https://haritiana.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 </body>
