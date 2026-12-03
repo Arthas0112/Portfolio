@@ -3,7 +3,8 @@
 ## Le projet
 - Site statique servi par GitHub Pages sur https://haritiana.is-a.dev (branche `main`, fichier `.nojekyll`, domaine dans `CNAME`).
 - Tout tient dans `index.html` : HTML, CSS et moteur de jeu en JavaScript pur (canvas, physique, caméra, parallaxe, collisions, sauvegarde locale, sons synthétisés). Aucune librairie, aucun build.
-- Jeu de plateforme en pixel art inspiré de Madagascar : chaque panneau, coffre ou drapeau ouvre une partie du portfolio (métiers, Nona, quêtes, parcours, contact).
+- Jeu de plateforme en pixel art : chaque panneau, coffre ou drapeau ouvre une partie du portfolio (métiers, Nona, quêtes, parcours, contact).
+- Le décor actuel à thème Madagascar (baobabs, ravenalas, lémurien, zébu, fody, villageois) n'a **jamais été choisi par Haritiana** : il avait été proposé par erreur lors d'une session précédente. Ce n'est pas la direction artistique du site. Ne pas l'étendre, ne pas créer de nouveaux éléments sur ce thème ; il sera remplacé par la direction que Haritiana validera.
 - Mode classique sous le jeu (`#classique`), en français et en anglais (`#langBtn`).
 - Ressources : `sprites/` (WebP générés avec SpriteCook), `img/` (captures de projets en WebP), `audio/game-music.mp3` (« Calm Bay », Pixabay), `cv/` (PDF FR et EN).
 - Statistiques : GoatCounter.
@@ -11,7 +12,7 @@
 ## Ce que veut Haritiana
 - Simple, dynamique, innovant, compris en quelques secondes. Peu de texte : on découvre en jouant.
 - Rendu fait main, pas « généré par IA ». Animations soignées et parallaxe sur tout le site, pas seulement dans le jeu.
-- Le jeu reste toujours sur le site : c'est son identité. On garde le style pixel art actuel.
+- Le jeu reste toujours sur le site : c'est son identité. On garde le pixel art et le principe du jeu de plateforme ; le thème du monde reste à définir avec Haritiana.
 - Musique : électro douce et piano, sonorités modernes avec de vrais instruments. Pas de styles malgaches (tsapiky, etc.) pour la musique.
 - Pas de style voxel.
 - Public visé : recruteurs tech à l'étranger (CDI à distance ou avec relocalisation) et tous les visiteurs. Ils doivent être bluffés et admiratifs, s'en souvenir, et avoir envie de recruter Haritiana ou d'aimer ce qu'ils voient.
