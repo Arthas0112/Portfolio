@@ -311,6 +311,8 @@ body.force-land .lb{inset:auto;top:0;left:100vw;width:100vh;width:100dvh;height:
 .endd .num{padding:8px 10px}
 .endd .num b{font-size:20px}
 .endd .num span{font-size:12px}
+@media (max-width:560px){.endd .nums{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.endd .num{min-width:0}
 .endd .ach span{display:none}
 .endd .achs{grid-template-columns:repeat(auto-fill,minmax(120px,1fr));gap:6px}
 .endd .row{justify-content:center;margin-top:12px}
@@ -690,14 +692,14 @@ if(o.q){const c=document.createElement('button');c.type='button';c.className='cp
 const panel=document.getElementById('panel'),pbody=document.getElementById('pbody'),pclose=document.getElementById('pclose');let lastFocus=null,openObj=null;
 function inertSet(sel,on){document.querySelectorAll(sel).forEach((n)=>{n._ic=Math.max(0,(n._ic||0)+(on?1:-1));n.inert=n._ic>0;});}
 const PANEL_BG='.skip,header.top,#classique,footer,#pad,.rot,#landBtn,.hint,#stage>:not(#panel)',LB_BG='.skip,header.top,main,footer';
-function openPanel(o){if(panel.hidden)inertSet(PANEL_BG,true);openObj=o;pbody.innerHTML=panelHTML(o);pbody.classList.remove('pexp');panel.hidden=false;if(o.type!=='mail'&&o.type!=='secret')clampPanel(o);paused=true;lastFocus=document.activeElement;pclose.focus();track('ouvre-'+(o.q?qslug(o.q):o.type+'-'+o.id),'Panneau : '+(o.q?L(o.q.title):o.type));
+let panelAt=0;function openPanel(o){if(panel.hidden){inertSet(PANEL_BG,true);panelAt=performance.now();}openObj=o;pbody.innerHTML=panelHTML(o);pbody.classList.remove('pexp');panel.hidden=false;if(o.type!=='mail'&&o.type!=='secret')clampPanel(o);paused=true;lastFocus=document.activeElement;pclose.focus();track('ouvre-'+(o.q?qslug(o.q):o.type+'-'+o.id),'Panneau : '+(o.q?L(o.q.title):o.type));
 if((o.type==='chest'||o.type==='secret')&&!o.open){o.open=true;o.ot=0;if(o.type==='secret'){SFX.open();save();hud();}}
 if(o.type!=='secret'&&!o.bonus&&!found.has(o.id)){found.add(o.id);hud();SFX.open();save();burst(o.x,(o.y||GY)-40,'#6FE3C1',14);}}
 function closePanel(){if(panel.hidden)return;inertSet(PANEL_BG,false);panel.hidden=true;paused=false;openObj=null;keys.act=false;if(lastFocus&&lastFocus.focus)lastFocus.focus();if(found.size===INTER.length&&!doneShown){doneShown=true;save();showEnd();}}
 pclose.addEventListener('click',closePanel);panel.addEventListener('submit',(e)=>{const f=e.target;if(f.id!=='cform')return;e.preventDefault();const msg=f.querySelector('.fmsg');const btn=f.querySelector('button[type=submit]');const fd=new FormData(f);if(fd.get('_gotcha'))return;const bad=[...f.querySelectorAll('input[required],textarea[required]')].find((i)=>!i.checkValidity());msg.className='fmsg';if(bad){bad.reportValidity();bad.focus();return;}const name=String(fd.get('name')).trim(),mail=String(fd.get('email')).trim(),text=String(fd.get('message')).trim();
 const viaMail=()=>{location.href='mailto:'+EMAIL+'?subject='+encodeURIComponent('Portfolio · '+name)+'&body='+encodeURIComponent(text+'\n\n'+name+' <'+mail+'>');msg.textContent=tr('fMailto');msg.classList.add('ok');};
 if(!FORMSPREE){viaMail();return;}btn.disabled=true;msg.textContent=tr('fSending');fetch('https://formspree.io/f/'+FORMSPREE,{method:'POST',headers:{Accept:'application/json'},body:fd}).then((r)=>{if(!r.ok)throw 0;f.reset();msg.textContent=tr('fOk');msg.classList.add('ok');SFX.coin();}).catch(()=>{viaMail();}).finally(()=>{btn.disabled=false;});});
-panel.addEventListener('click',(e)=>{if(e.target===panel)closePanel();});
+let panelDown=false;panel.addEventListener('pointerdown',(e)=>{panelDown=e.target===panel&&performance.now()-panelAt>400;});panel.addEventListener('click',(e)=>{if(e.target===panel&&panelDown)closePanel();panelDown=false;});
 let actx=null,muted=false;try{muted=localStorage.getItem('haritiana-mute')==='1';}catch(e){}
 function audio(){if(!actx){try{actx=new (window.AudioContext||window.webkitAudioContext)();}catch(e){}}if(actx&&actx.state==='suspended')actx.resume();}
 function tone(f1,f2,dur,type,vol,delay){if(muted||!actx)return;const t0=actx.currentTime+(delay||0);const o=actx.createOscillator(),g=actx.createGain();o.type=type||'square';o.frequency.setValueAtTime(f1,t0);o.frequency.exponentialRampToValueAtTime(Math.max(30,f2),t0+dur);g.gain.setValueAtTime(vol||0.06,t0);g.gain.exponentialRampToValueAtTime(0.0001,t0+dur);o.connect(g);g.connect(actx.destination);o.start(t0);o.stop(t0+dur+0.02);}
