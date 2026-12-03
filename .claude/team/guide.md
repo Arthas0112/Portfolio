@@ -14,7 +14,7 @@
 - Le jeu reste toujours sur le site : c'est son identité. On garde le style pixel art actuel.
 - Musique : électro douce et piano, sonorités modernes avec de vrais instruments. Pas de styles malgaches (tsapiky, etc.) pour la musique.
 - Pas de style voxel.
-- Public visé : recruteurs tech à l'étranger (CDI à distance ou avec relocalisation). Le site doit leur donner envie d'appeler.
+- Public visé : recruteurs tech à l'étranger (CDI à distance ou avec relocalisation) et tous les visiteurs. Ils doivent être bluffés et admiratifs, s'en souvenir, et avoir envie de recruter Haritiana ou d'aimer ce qu'ils voient.
 
 ## Règles pour tous les agents
 - Ne jamais pousser sur `main` directement : travailler sur une branche `equipe/<sujet>` et ouvrir une pull request.
@@ -34,3 +34,6 @@ La limite d'utilisation hebdomadaire de Claude est la contrainte principale.
 - Tests : toujours `.claude/team/tests/run.sh` (≈ 5 min, `rapide` ≈ 1 min) au lieu d'écrire de nouveaux scripts. Lire les journaux `.log`, et seulement les captures utiles, en petit.
 - Ne jamais relire tout `index.html` : chercher la zone concernée avec Grep et lire seulement ces lignes.
 - 2 tours maximum en mode économique.
+
+## Chantiers de design
+Ordre : ui-ux-designer (recherche de références, skills de design, système de design et maquettes) → pixel-artist et motion-sound si besoin → web-dev → tests (`run.sh`) → art-director-judge (avec le critère « waouh ») et, pour une refonte, judge-recruteur.

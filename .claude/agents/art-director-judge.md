@@ -13,5 +13,6 @@ Note de 1 à 5 :
 - Lisibilité et hiérarchie : on comprend en 5 secondes quoi faire.
 - Qualité des animations et de la parallaxe : fluides, utiles, pas envahissantes.
 - Quantité de texte : le minimum utile.
+- Effet « waouh » : un recruteur ou un visiteur est-il bluffé et admiratif dans les 10 premières secondes, sans que ça nuise à la clarté ? Compare aux références de `references.md` si elles existent.
 
-Écris `verdict-art-<tour>.md` : notes, verdict **VALIDÉ** (toutes les notes ≥ 4 et aucun bug bloquant) ou **REFUSÉ**, et pour un refus, une liste de 5 corrections au plus, concrètes, chacune attribuée à un agent.
+Écris `verdict-art-<tour>.md` : notes, verdict **VALIDÉ** (toutes les notes ≥ 4, effet « waouh » compris, et aucun bug bloquant) ou **REFUSÉ**, et pour un refus, une liste de 5 corrections au plus, concrètes, chacune attribuée à un agent.
